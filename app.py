@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  Gaming With Pranto BR RANK GLORY — Master Web System & Core Automation
+#  Gaming With Sondip BR RANK GLORY — Master Web System & Core Automation
 #  Brand: REX | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
@@ -51,7 +51,7 @@ from protobuf_decoder.protobuf_decoder import Parser
 
 def _REX_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "Pranto" + str(uid_str)[-6:].translate(sup)
+    return "Sondip" + str(uid_str)[-6:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2356,8 +2356,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "Pranto"
-    NICK_PREFIX = "Pranto"
+    PASSWORD_PREFIX = "Sondip"
+    NICK_PREFIX = "Sondip"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2537,8 +2537,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "Pranto") -> str:
-    clean_pfx = (prefix or "Pranto").strip().rstrip("_")
+def generate_random_name(prefix: str = "Sondip") -> str:
+    clean_pfx = (prefix or "Sondip").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     sfx_len = max(2, min(7, 12 - len(clean_pfx)))
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(sfx_len)]).translate(sup)
@@ -2945,7 +2945,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "Pranto",
+        prefix: str = "Sondip",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3183,7 +3183,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "Pranto",
+        prefix: str = "Sondip",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -3223,7 +3223,7 @@ if __name__ == "__main__":
     print("=" * 60)
     def _print_cb(msg):
         print(f"[*] {msg}")
-    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="Pranto", callback=_print_cb)
+    res = AccountGenerator.generate_batch(count=4, region="BD", prefix="Sondip", callback=_print_cb)
     print(f"\\nCompleted! Generated {len(res)} accounts.")
     for r in res:
         print(f"UID: {r['uid']} | Password: {r['password']} | Name: {r['name']}")
@@ -5157,7 +5157,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "Pranto", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "Sondip", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -5199,7 +5199,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="Pranto",
+                prefix="Sondip",
                 active_mode=True,
                 callback=_prog
             )
@@ -5339,7 +5339,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Gaming With Pranto DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>Gaming With Sondip DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -5347,7 +5347,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Gaming With Pranto LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>Gaming With Sondip LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -5355,11 +5355,11 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>Gaming With Pranto ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>Gaming With Sondip ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "Gaming With Pranto", "version": "OB55"})
+    return aiohttp.web.json_response({"pong": True, "app": "Gaming With Sondip", "version": "OB55"})
 
 
 async def api_stats(request):
@@ -5467,7 +5467,7 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "Pranto"))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "Sondip"))
         return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} RG bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -5703,7 +5703,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "Pranto", owner_username=s["username"], launch_id=launch_id))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "Sondip", owner_username=s["username"], launch_id=launch_id))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
